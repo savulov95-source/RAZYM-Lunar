@@ -16,7 +16,7 @@ jobs:
         run: |
           mkdir -p project
           unzip -q *.zip -d project
-          find project -name settings.gradle -exec dirname {} \; > project_dir.txt
+          find project -name settings.gradle -exec dirname {} \\; > project_dir.txt
           PROJECT_DIR=$(head -n 1 project_dir.txt)
           if [ -z "$PROJECT_DIR" ]; then
             echo "settings.gradle not found in uploaded ZIP"
@@ -45,21 +45,29 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Build APK (retry on Maven rate limit)
+      - name: Align Java and Kotlin JVM targets
+        run: |
+          cat >> "$PROJECT_DIR/app/build.gradle" <<'EOF'
+
+          // RAZYM build fix: keep Java and Kotlin bytecode targets consistent.
+          android {
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+          }
+
+          tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+              kotlinOptions {
+                  jvmTarget = "17"
+              }
+          }
+          EOF
+
+      - name: Build APK
         run: |
           cd "$PROJECT_DIR"
-          for attempt in 1 2 3 4; do
-            echo "Gradle build attempt $attempt/4"
-            if gradle --no-daemon clean assembleDebug; then
-              exit 0
-            fi
-            if [ "$attempt" -lt 4 ]; then
-              echo "Build failed; waiting 45 seconds before retry..."
-              sleep 45
-            fi
-          done
-          echo "Build failed after 4 attempts"
-          exit 1
+          gradle --no-daemon clean assembleDebug
 
       - name: Verify APK
         run: |
