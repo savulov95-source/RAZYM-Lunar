@@ -81,4 +81,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: RAZYM-Lunar-APK
-          path: "$PROJECT_DIR/app/build/outputs/apk/debug/*.apk"
+          path: project/**/app/build/outputs/apk/debug/*.apk
