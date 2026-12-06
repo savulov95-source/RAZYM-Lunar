@@ -16,8 +16,9 @@ jobs:
         run: |
           mkdir -p project
           unzip -q *.zip -d project
-          find project -name settings.gradle -exec dirname {} \\; > project_dir.txt
-          PROJECT_DIR=$(head -n 1 project_dir.txt)
+          SETTINGS_FILE=$(find project -name settings.gradle -type f -print -quit)
+          PROJECT_DIR=""
+          if [ -n "$SETTINGS_FILE" ]; then PROJECT_DIR=$(dirname "$SETTINGS_FILE"); fi
           if [ -z "$PROJECT_DIR" ]; then
             echo "settings.gradle not found in uploaded ZIP"
             exit 1
