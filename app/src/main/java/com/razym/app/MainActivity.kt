@@ -336,7 +336,7 @@ class MainActivity : Activity() {
             p.color = 0x55D4C5FF
             canvas.drawCircle(w * .52f, h * .39f, w * .28f, p)
             p.style = Paint.Style.FILL
-            p.color = 0x99FFFFFF
+            p.color = 0x99FFFFFF.toInt()
             val stars = arrayOf(0.13f to 0.19f, 0.82f to 0.24f, 0.24f to 0.48f, 0.76f to 0.57f, 0.18f to 0.72f, 0.88f to 0.78f)
             stars.forEach { (x, y) -> canvas.drawCircle(w*x, h*y, 3.5f, p) }
             p.color = Color.WHITE
@@ -396,6 +396,7 @@ class MainActivity : Activity() {
         c.addView(line)
         gap(c, 9)
         val progress = FrameLayout(this)
+        val track = View(this).apply { background = rounded(Color.rgb(42, 40, 58), 8) }
         progress.addView(track, FrameLayout.LayoutParams(-1, dp(7)))
         val fill = View(this).apply { background = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(Color.rgb(135,102,211), Color.rgb(191,164,255))).apply { cornerRadius = dp(8).toFloat() } }
         progress.addView(fill, FrameLayout.LayoutParams((resources.displayMetrics.widthPixels - dp(80)) * level / 100, dp(7), Gravity.START))
