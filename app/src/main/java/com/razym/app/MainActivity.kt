@@ -72,7 +72,7 @@ class MainActivity : Activity() {
     }
     private fun showFingerprint() {
         startPage("FINGERPRINT", "LUNAR SCANNER  •  VISUAL DEMO")
-        val c=card(); c.gravity=Gravity.CENTER; c.addView(FingerprintView()); gap(c,8)
+        val c=card(); c.gravity=Gravity.CENTER; c.addView(FingerprintView(), LinearLayout.LayoutParams(-1, dp(300))); gap(c,8)
         c.addView(text("LUNAR IDENT",12f,violet,true).apply { gravity=Gravity.CENTER }); gap(c,5)
         c.addView(text("Visual concept only. Android and ColorOS still handle real fingerprint unlock.",12f,Color.LTGRAY).apply { gravity=Gravity.CENTER })
         body.addView(c); gap(body,14); body.addView(action("RESTART ANIMATION") { showFingerprint() }); gap(body,10)
