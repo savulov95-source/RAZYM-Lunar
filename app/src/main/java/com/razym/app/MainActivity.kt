@@ -61,6 +61,7 @@ class MainActivity : Activity() {
     }
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
+    private fun dp(v: Float) = (v * resources.displayMetrics.density)
     private fun text(value: String, size: Float, color: Int = Color.WHITE, bold: Boolean = false): TextView =
         TextView(this).apply {
             text = value
@@ -394,10 +395,6 @@ class MainActivity : Activity() {
         line.addView(text("BATTERY", 9f, violet, true))
         c.addView(line)
         gap(c, 9)
-        val track = View(this).apply {
-            background = rounded(Color.rgb(42, 40, 58), 8)
-            addView
-        }
         val progress = FrameLayout(this)
         progress.addView(track, FrameLayout.LayoutParams(-1, dp(7)))
         val fill = View(this).apply { background = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(Color.rgb(135,102,211), Color.rgb(191,164,255))).apply { cornerRadius = dp(8).toFloat() } }
